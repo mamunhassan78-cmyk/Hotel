@@ -1,0 +1,5 @@
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  # Add any other packages you might need later, e.g., for state management or backend

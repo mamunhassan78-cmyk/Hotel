@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+
+class BookingScreen extends StatefulWidget {
+  const BookingScreen({super.key});
+
+  @override
+  State<BookingScreen> createState() => _BookingScreenState();
+}
+
+class _BookingScreenState extends State<BookingScreen> {
+  final List<Map<String, String>> _bookings = [
+    {'guestName': 'John Doe', 'roomNumber': '101', 'checkIn': '2023-10-26', 'checkOut': '2023-10-28'},
+    {'guestName': 'Jane Smith', 'roomNumber': '203', 'checkIn': '2023-10-27', 'checkOut': '2023-10-29'},
+    {'guestName': 'Peter Jones', 'roomNumber': '305', 'checkIn': '2023-10-28', 'checkOut': '2023-10-30'},
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Bookings'),
+        automaticallyImplyLeading: false, // Don't show back button if this is a tab
+      ),
+      body: _bookings.isEmpty
+          ? const Center(child: Text('No bookings found.'))
+          : ListView.builder(
+              itemCount: _bookings.length,
+              itemBuilder: (context, index) {
+                final booking = _bookings[index];
+                return Card(
+                  margin: const EdgeInsets.all(8.0),
+                  elevation: 2,
+                  child: ListTile(
+                    leading: const Icon(Icons.person),
+                    title: Text('Guest: ${booking['guestName']}'),
+                    subtitle: Text('Room: ${booking['roomNumber']} | Check-in: ${booking['checkIn']} | Check-out: ${booking['checkOut']}'),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.edit),
+                      onPressed: () {
+                        // TODO: Implement edit booking functionality
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Edit booking for ${booking['guestName']}')),
+                        );
+                      },
+                    ),
+                    onTap: () {
+                      // TODO: Implement view booking details
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('View details for ${booking['guestName']}')),
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          // TODO: Implement add new booking functionality
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Add new booking')),
+          );
+        },
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}
